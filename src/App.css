@@ -1,38 +1,78 @@
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background-image: url('./background.jpg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 20px;
+}
+
+.gallery-header {
+  text-align: center;
   color: white;
+  margin-bottom: 40px;
+  padding: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.gallery-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  
+  
+  background: linear-gradient(90deg, 
+    #d9e275, #815f35, #40e0d0, #06ffa5, #ff0080
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  
+  -webkit-text-stroke: 1px rgba(167, 255, 14, 0.3);
+  
+
+  animation: rainbow-move 8s ease infinite;
+  
+
+  filter: drop-shadow(0 0 20px rgba(255, 0, 128, 0.6))
+          drop-shadow(0 0 40px rgba(64, 224, 208, 0.4));
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+
+.gallery-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .gallery-header h1 {
+    font-size: 2rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .gallery-container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .gallery-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 }
